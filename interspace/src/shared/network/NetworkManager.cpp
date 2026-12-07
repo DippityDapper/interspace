@@ -21,15 +21,13 @@ namespace Interspace
     {
         if (server)
         {
-            server->netInterface->Clean();
-            server->identity->Clean();
+            server->Clean();
             server = nullptr;
         }
 
         if (client)
         {
-            client->netInterface->Clean();
-            client->identity->Clean();
+            client->Clean();
             client = nullptr;
         }
 

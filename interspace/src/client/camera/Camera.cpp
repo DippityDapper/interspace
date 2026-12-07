@@ -1,6 +1,5 @@
 #include "interspace/client/camera/Camera.hpp"
 
-#include "SDL3/SDL_keycode.h"
 #include "igneous/input/Input.hpp"
 #include "igneous/rendering/Window.hpp"
 
@@ -55,23 +54,23 @@ namespace Interspace::Client
     {
         if (layer.Is("gameplay"))
         {
-            if (Engine::Input::IsKeyJustPressed(SDLK_LSHIFT))
+            if (Engine::Input::IsKeyJustPressed(Engine::Keys::LShift))
                 moveSpeedMultiplier = 2;
-            if (Engine::Input::IsKeyJustReleased(SDLK_LSHIFT))
+            if (Engine::Input::IsKeyJustReleased(Engine::Keys::LShift))
                 moveSpeedMultiplier = 1;
 
             velocity.x = 0;
             velocity.y = 0;
-            if (Engine::Input::IsKeyDown(SDLK_W))
+            if (Engine::Input::IsKeyDown(Engine::Keys::W))
                 velocity.y -= 1;
-            if (Engine::Input::IsKeyDown(SDLK_S))
+            if (Engine::Input::IsKeyDown(Engine::Keys::S))
                 velocity.y += 1;
-            if (Engine::Input::IsKeyDown(SDLK_A))
+            if (Engine::Input::IsKeyDown(Engine::Keys::A))
                 velocity.x -= 1;
-            if (Engine::Input::IsKeyDown(SDLK_D))
+            if (Engine::Input::IsKeyDown(Engine::Keys::D))
                 velocity.x += 1;
 
-            if (Engine::Input::IsMouseButtonDown(SDL_BUTTON_MIDDLE))
+            if (Engine::Input::IsMouseButtonDown(Engine::MouseButtons::Middle))
             {
                 Engine::Vec2<float> mouseVel = Engine::Input::GetMouseVelocity();
                 targetPosition.x -= mouseVel.x / zoom;
